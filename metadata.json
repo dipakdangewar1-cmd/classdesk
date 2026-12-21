@@ -1,0 +1,6 @@
+{
+  "name": "ClassDesk",
+  "description": "Multi-tenant coaching and tuition management SaaS for Indian institutes with WhatsApp fee reminders, digital receipts, reception check-in kiosk, student pass app, and attendance tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
