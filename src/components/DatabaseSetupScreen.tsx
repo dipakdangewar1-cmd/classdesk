@@ -162,9 +162,11 @@ export function DatabaseSetupScreen({
                 <Database className="h-4 w-4" />
                 {savingCreds || checking ? 'Checking Connection...' : 'Save Keys & Verify Tables'}
               </button>
-              <p className="text-xs text-slate-500">
-                You can also set <span className="font-mono">VITE_SUPABASE_URL</span> and{' '}
-                <span className="font-mono">VITE_SUPABASE_ANON_KEY</span> in your environment file.
+              <p className="text-xs leading-relaxed text-slate-500">
+                Saving keys here stores them in <strong>this browser only</strong>. For public
+                visitors (e.g. Netlify), add <span className="font-mono">VITE_SUPABASE_URL</span>{' '}
+                and <span className="font-mono">VITE_SUPABASE_ANON_KEY</span> in your host’s
+                Environment Variables and redeploy.
               </p>
             </form>
 
@@ -268,8 +270,8 @@ export function DatabaseSetupScreen({
                 </div>
               </div>
 
-              <div className="relative flex-1 bg-slate-950">
-                <pre className="h-[460px] overflow-auto p-5 font-mono text-[12px] leading-relaxed text-slate-200">
+              <div className="relative flex-1 bg-slate-950 overflow-auto max-h-[600px] min-h-[420px]">
+                <pre className="p-5 font-mono text-[12px] leading-relaxed text-slate-200">
                   <code>{SUPABASE_SETUP_SQL}</code>
                 </pre>
               </div>

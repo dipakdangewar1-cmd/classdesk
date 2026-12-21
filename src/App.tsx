@@ -91,9 +91,14 @@ export default function App() {
         } catch {
           setView('landing');
         }
-      } else {
-        // First-time setup check: if Supabase tables do not exist yet, show Connect Your Database screen
+      } else if (res.configured) {
+        // Supabase keys are configured, but required tables are not created yet
         setView('setup');
+      } else {
+        // Deployed without VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY yet:
+        // show the public landing page cleanly instead of exposing setup to visitors
+        setDataSourceMode('preview');
+        setView('landing');
       }
       setBooting(false);
     })();
@@ -161,7 +166,7 @@ export default function App() {
               ? () => setView('owner')
               : session?.role === 'super_admin'
                 ? () => setView('admin')
-                : undefined
+                : () => setView('landing')
           }
         />
       )}
